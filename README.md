@@ -53,6 +53,16 @@ export ES_VERSION=5.1.1
 ./travis-run.sh 
 ```
 
+If you hit a JavaScript heap out-of-memory error in CI/local Docker runs (for example
+from Kibana/Node helper processes), increase the Node heap limit before starting the
+stack:
+
+```sh
+export NODE_MAX_OLD_SPACE_SIZE=6144
+```
+
+The `.ci/docker-compose.override.yml` defaults this value to `4096` when unset.
+
 ### 2. Running your unpublished Plugin in Logstash
 
 #### 2.1 Run in a local Logstash clone
